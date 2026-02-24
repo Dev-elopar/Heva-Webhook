@@ -1,0 +1,142 @@
+{
+  "HEVA_Fund": {
+    "About_HEVA_Fund": [
+      {
+        "question": "What is HEVA Fund?",
+        "answer": "We are an East African investment fund focused on supporting and growing businesses in the creative economy across the region."
+      },
+      {
+        "question": "Which countries does HEVA Fund operate in?",
+        "answer": "We operate across East Africa, primarily focusing on Kenya, Uganda, Tanzania, and Rwanda."
+      },
+      {
+        "question": "What types of creative businesses does HEVA Fund support?",
+        "answer": "We support various sectors within the creative economy including music, film, fashion, design, publishing, gaming, animation, and other creative industries."
+      }
+    ],
+    "Investment_&_Funding": [
+      {
+        "question": "What kind of support does HEVA Fund provide?",
+        "answer": "We provide financial investment, business development support, mentorship, and access to networks within the creative industry."
+      },
+      {
+        "question": "What stage should my creative business be at to apply?",
+        "answer": "We typically work with early to growth-stage creative businesses that have demonstrated some traction and potential for scale."
+      },
+      {
+        "question": "How much funding can I receive from HEVA Fund?",
+        "answer": "Investment amounts vary based on the business stage, sector, and growth potential. Contact us directly for specific investment ranges."
+      },
+      {
+        "question": "Is HEVA Fund looking for equity or do you offer grants?",
+        "answer": "We typically make equity investments, meaning we take a stake in your business in exchange for funding and support."
+      }
+    ],
+    "Application_Process": [
+      {
+        "question": "How do I apply for HEVA Fund support?",
+        "answer": "Visit our website to submit your application through our online portal, including your business plan and financial projections."
+      },
+      {
+        "question": "What documents do I need to apply?",
+        "answer": "Typically you'll need a business plan, financial statements or projections, company registration documents, and information about your team."
+      },
+      {
+        "question": "How long does the application process take?",
+        "answer": "Our application review and due diligence process can take several weeks to months depending on the complexity of your business."
+      },
+      {
+        "question": "Can I apply if my creative business is not yet registered?",
+        "answer": "While having a registered business strengthens your application, we may consider promising ventures at various stages of formalization."
+      }
+    ],
+    "Eligibility": [
+      {
+        "question": "Do I need to be based in a specific East African country?",
+        "answer": "Your business should be registered and operating in one of our target East African countries."
+      },
+      {
+        "question": "Can solo creatives (artists, musicians, writers) apply or only companies?",
+        "answer": "We typically invest in businesses rather than individual artists, though a strong personal brand with business infrastructure may be considered."
+      },
+      {
+        "question": "What makes a creative business attractive to HEVA Fund?",
+        "answer": "Strong market potential, scalable business model, capable team, clear revenue streams, and positive social impact are key factors."
+      }
+    ],
+    "After_Investment": [
+      {
+        "question": "What happens after I receive investment from HEVA Fund?",
+        "answer": "You'll receive ongoing support including mentorship, business development assistance, network access, and regular check-ins with our team."
+      },
+      {
+        "question": "Will HEVA Fund be involved in running my business?",
+        "answer": "We take a supportive role, offering guidance and resources while you retain operational control of your business."
+      },
+      {
+        "question": "How long is the investment partnership?",
+        "answer": "Investment terms vary, but we typically partner with businesses for several years with defined exit strategies."
+      }
+    ],
+    "General_Information": [
+      {
+        "question": "Does HEVA Fund charge fees for applying or receiving support?",
+        "answer": "There are no fees to apply to HEVA Fund. Investment terms including any management fees would be outlined in the investment agreement."
+      },
+      {
+        "question": "Can I get funding from HEVA Fund if I already have other investors?",
+        "answer": "Yes, we can co-invest alongside other investors if your business fits our investment criteria."
+      },
+      {
+        "question": "How can I contact HEVA Fund for more information?",
+        "answer": "Visit our website or reach out via our official contact channels for specific inquiries about your creative business."
+      }
+    ],
+    "Additional_Investment_&_Process_FAQs": [
+      {
+        "question": "What's the difference between HEVA Fund and other investors?",
+        "answer": "We specialize exclusively in the creative economy across East Africa. Unlike general investors, we deeply understand the unique challenges and opportunities creatives face, and we're committed to building the ecosystem, not just funding individual businesses."
+      },
+      {
+        "question": "Do you invest in creative projects or only ongoing businesses?",
+        "answer": "We primarily invest in established or emerging creative businesses with sustainable revenue models. While we appreciate one-off projects, we're looking for businesses that can grow and scale over time."
+      },
+      {
+        "question": "How hands-on is HEVA Fund after investment?",
+        "answer": "We're as involved as you need us to be. We provide strategic guidance, introduce you to valuable networks, and support your growth milestones, but you maintain control of your creative vision and day-to-day operations."
+      },
+      {
+        "question": "Can I pitch my business idea to HEVA Fund in person?",
+        "answer": "We love meeting creatives! While our initial application process is online, we often schedule meetings with promising applicants during our review process. Check our website for any upcoming pitch events or demo days."
+      },
+      {
+        "question": "What if my creative business isn't profitable yet?",
+        "answer": "We understand that creative businesses often take time to become profitable. We look at your potential, market opportunity, and path to profitability rather than just current profits. Show us your traction and growth trajectory."
+      }
+    ],
+    "Support_&_Resources": [
+      {
+        "question": "Besides funding, what other support do you provide?",
+        "answer": "We offer mentorship from industry experts, business development workshops, access to our network of creatives and partners, marketing support, and connections to distribution channels across East Africa."
+      },
+      {
+        "question": "Do you help with financial management and accounting?",
+        "answer": "Yes! We provide support in setting up proper financial systems, understanding your numbers, and managing cash flow - essential skills for growing your creative business sustainably."
+      },
+      {
+        "question": "Can you help me connect with other creatives in your portfolio?",
+        "answer": "Absolutely! We facilitate connections within our portfolio companies. Many of our creatives collaborate, share resources, and learn from each other's experiences."
+      }
+    ],
+    "Sector_Specific": [
+      {
+        "question": "I'm in publishing - is this a sector HEVA Fund invests in?",
+        "answer": "Yes! Publishing is part of the creative economy we support. Whether you're doing digital content, traditional publishing, educational materials, or innovative publishing models, we'd love to hear about your business."
+      },
+      {
+        "question": "What if my creative business spans multiple sectors (like fashion and digital media)?",
+        "answer": "Even better! Many successful creative businesses blend sectors. We're interested in innovative business models that leverage multiple creative disciplines to reach audiences and generate revenue."
+      }
+    ]
+  }
+}

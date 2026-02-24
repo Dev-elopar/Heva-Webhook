@@ -1,7 +1,7 @@
 {
   "name": "heva-webhook",
   "version": "1.0.0",
-  "description": "Dialogflow ES webhook with Claude AI for HEVA Fund",
+  "description": "HEVA Fund chatbot with Claude AI and Vue.js frontend",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
+    "cors": "^2.8.6",
     "dotenv": "^16.4.0",
     "express": "^4.21.0"
   },

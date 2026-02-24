@@ -1,0 +1,317 @@
+<!--
+  HEVA Fund Chat Widget — Embeddable Snippet
+  Paste everything below into your website's HTML just before </body>.
+-->
+
+<style>
+  #heva-chat-embed *,
+  #heva-chat-embed *::before,
+  #heva-chat-embed *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Floating bubble */
+  .heva-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #0e0e0e;
+    color: #fff;
+    border: 2px solid #c4a001;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(14, 14, 14, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: transform 0.2s, box-shadow 0.2s;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .heva-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(196, 160, 1, 0.4);
+  }
+
+  .heva-fab img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+
+  .heva-fab svg {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+  }
+
+  .heva-fab .heva-icon-close { display: none; }
+  .heva-fab.open .heva-icon-chat { display: none; }
+  .heva-fab.open img { display: none; }
+  .heva-fab.open .heva-icon-close { display: block; }
+
+  /* Chat panel */
+  .heva-panel {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    width: 370px;
+    height: 520px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9998;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .heva-panel.open {
+    display: flex;
+  }
+
+  /* Header */
+  .heva-header {
+    background: #0e0e0e;
+    color: #fff;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .heva-header img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: contain;
+  }
+
+  .heva-header span {
+    color: #c4a001;
+  }
+
+  /* Messages area */
+  .heva-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fafafa;
+  }
+
+  /* Bubbles */
+  .heva-msg {
+    max-width: 78%;
+    padding: 9px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    word-wrap: break-word;
+  }
+
+  .heva-msg.user {
+    align-self: flex-end;
+    background: #0e0e0e;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .heva-msg.bot {
+    align-self: flex-start;
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #e8e0c0;
+    border-bottom-left-radius: 4px;
+  }
+
+  /* Typing dots */
+  .heva-typing {
+    display: flex;
+    gap: 4px;
+    align-self: flex-start;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #e8e0c0;
+    border-radius: 14px;
+    border-bottom-left-radius: 4px;
+  }
+
+  .heva-typing span {
+    width: 7px;
+    height: 7px;
+    background: #c4a001;
+    border-radius: 50%;
+    animation: hevaBounce 1.4s infinite ease-in-out both;
+  }
+
+  .heva-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .heva-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes hevaBounce {
+    0%, 80%, 100% { transform: scale(0.6); }
+    40% { transform: scale(1); }
+  }
+
+  /* Input bar */
+  .heva-input-bar {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #e2e8f0;
+    gap: 6px;
+    flex-shrink: 0;
+    background: #fff;
+  }
+
+  .heva-input-bar input {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .heva-input-bar input:focus {
+    border-color: #c4a001;
+  }
+
+  .heva-input-bar button {
+    padding: 9px 16px;
+    background: #c4a001;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .heva-input-bar button:hover {
+    background: #a88a01;
+  }
+
+  .heva-input-bar button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Mobile: full-width panel */
+  @media (max-width: 440px) {
+    .heva-panel {
+      width: calc(100vw - 16px);
+      height: calc(100vh - 120px);
+      right: 8px;
+      bottom: 88px;
+      border-radius: 10px;
+    }
+  }
+</style>
+
+<div id="heva-chat-embed">
+  <!-- Floating bubble -->
+  <button class="heva-fab" id="hevaFab" aria-label="Open chat">
+    <img class="heva-icon-chat" src="https://f73e-197-232-170-40.ngrok-free.app/chatbot.png" alt="Chat" />
+    <svg class="heva-icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </button>
+
+  <!-- Chat panel -->
+  <div class="heva-panel" id="hevaPanel">
+    <div class="heva-header">
+      <img src="https://f73e-197-232-170-40.ngrok-free.app/chatbot.png" alt="HEVA" />
+      <span>HEVA Fund</span> Assistant
+    </div>
+    <div class="heva-messages" id="hevaMessages"></div>
+    <form class="heva-input-bar" id="hevaForm">
+      <input type="text" id="hevaInput" placeholder="Ask about HEVA Fund..." autocomplete="off" />
+      <button type="submit" id="hevaSend">Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var fab     = document.getElementById('hevaFab');
+  var panel   = document.getElementById('hevaPanel');
+  var msgs    = document.getElementById('hevaMessages');
+  var form    = document.getElementById('hevaForm');
+  var input   = document.getElementById('hevaInput');
+  var sendBtn = document.getElementById('hevaSend');
+  var loading = false;
+
+  fab.addEventListener('click', function () {
+    var isOpen = panel.classList.toggle('open');
+    fab.classList.toggle('open', isOpen);
+    if (isOpen) input.focus();
+  });
+
+  function addMessage(text, sender) {
+    var div = document.createElement('div');
+    div.className = 'heva-msg ' + sender;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function showTyping() {
+    var el = document.createElement('div');
+    el.className = 'heva-typing';
+    el.id = 'hevaTyping';
+    el.innerHTML = '<span></span><span></span><span></span>';
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function hideTyping() {
+    var el = document.getElementById('hevaTyping');
+    if (el) el.remove();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text || loading) return;
+
+    addMessage(text, 'user');
+    input.value = '';
+    loading = true;
+    sendBtn.disabled = true;
+    showTyping();
+
+    fetch('https://f73e-197-232-170-40.ngrok-free.app/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text }),
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        hideTyping();
+        addMessage(data.reply || data.error || 'No response.', 'bot');
+      })
+      .catch(function () {
+        hideTyping();
+        addMessage('Sorry, something went wrong. Please try again.', 'bot');
+      })
+      .finally(function () {
+        loading = false;
+        sendBtn.disabled = false;
+        input.focus();
+      });
+  });
+})();
+</script>
